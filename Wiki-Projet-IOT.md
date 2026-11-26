@@ -73,7 +73,7 @@ graph TD
 
 | Équipement | Rôle | Adresse MAC | Adresse IP |
 | :--- | :--- | :--- | :--- |
-| **Raspberry Pi 4** | Broker MQTT + Node-RED | `[À compléter via ip a]` | `172.18.32.43` |
+| **Raspberry Pi 4** | Broker MQTT + Node-RED |  | `172.18.32.43` |
 | **ESP32 Firebeetle #1** | Slave I2C (`0x55`) + Capteurs | `EC:62:60:11:91:B8` | Dynamique (DHCP) |
 | **ESP32 Firebeetle #2** | Master I2C (Diagnostic) | `08:F9:E0:01:0D:00` | Non connecté au Wi-Fi |
 | **ESP32 Firebeetle #3** | Module d'alerte et d'appel patient | `C4:DE:E2:B1:3E:C8` | Dynamique (DHCP)|
@@ -118,7 +118,8 @@ Les ESP32 n°1 et n°2 dialoguent via un bus I2C à 2 fils (`SDA` sur `GPIO 21`,
 
 ## 6. Schémas électriques
 
-*(Insérer ici les schémas électriques réalisés sous `app.cirkitdesigner.com`)*
+<img width="1180" height="733" alt="WhatsApp Image 2026-11-26 at 18 54 16" src="https://github.com/user-attachments/assets/e18f95b0-067c-4db6-a944-0ab1c60208e9" />
+
 
 ### 6.1 ESP32 n°1 — Slave I2C & Capteurs (`EC:62:60:11:91:B8`)
 
@@ -313,14 +314,25 @@ Dashboard rythme cardiaque supérieur à 100 BPM
 - **Test unitaire MAX30102 & DHT11 (Serial Monitor du Slave) :**
   - Sans doigt posé sur le capteur : affichage de `SpO2 : -1 % | FC : -1 BPM | lectures invalides : X` et `Code erreur envoye : 0` toutes les 4 secondes.
   - Avec doigt posé : stabilisation du BPM et de la $\text{SpO}_2$ après ~8 à 10 secondes, accompagnés des mesures de température et d'humidité du DHT11.
+
+
+<img width="1180" height="419" alt="Capture d&#39;écran 2026-11-26 155332" src="https://github.com/user-attachments/assets/3c700def-a60f-4545-93d0-8c8aec306ca7" />
+
+
 - **Test de diagnostic I2C (Master ↔ Slave) :**
   - Fonctionnement nominal : le Master affiche `Code erreur : 0 - Aucune erreur`.
   - Débranchement du capteur MAX30102 : le Master détecte immédiatement `Code erreur : 2 - Capteur non connecte`.
   - Débranchement du DHT11 : le Master affiche `Code erreur : 3 - Erreur de lecture du capteur`.
   - Coupure Wi-Fi / arrêt de Mosquitto : le Master affiche `Code erreur : 1 - Perte du Wifi` ou `Code erreur : 11 - Broker MQTT injoignable` via le câble I2C alors que Node-RED n'est plus joignable.
+
+<img width="875" height="405" alt="Capture d&#39;écran 2026-11-26 161906" src="https://github.com/user-attachments/assets/a43fb045-b58b-45ac-9c6b-4cec3e73e117" />
+<img width="1005" height="279" alt="Capture d&#39;écran 2026-11-26 161951" src="https://github.com/user-attachments/assets/15b13573-2eee-477c-99c4-3a95309dc4d7" />
+
 - **Test bout-en-bout MQTT & Dashboard Node-RED :**
   - Dépassement du seuil de 100 BPM → allumage automatique de la LED rouge sur l'ESP32 n°3, puis extinction automatique dès le retour sous 100 BPM ou le retrait du doigt (`Message MQTT : 0` reçu par l'ESP32 n°3).
   - Appui sur le bouton poussoir → passage de l'état à `BOUTON APPUYE` et apparition immédiate de la notification pop-up **« Le patient a appuye sur le bouton ! »** pendant 5 secondes.
+
+<img width="875" height="405" alt="Capture d&#39;écran 2026-11-26 161906" src="https://github.com/user-attachments/assets/873724a7-ae1d-448b-afbe-7158e560551a" />
 
 ### 10.2 Problèmes rencontrés et solutions (Dépannage)
 
