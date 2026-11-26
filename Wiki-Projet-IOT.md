@@ -332,7 +332,8 @@ Dashboard rythme cardiaque supérieur à 100 BPM
   - Dépassement du seuil de 100 BPM → allumage automatique de la LED rouge sur l'ESP32 n°3, puis extinction automatique dès le retour sous 100 BPM ou le retrait du doigt (`Message MQTT : 0` reçu par l'ESP32 n°3).
   - Appui sur le bouton poussoir → passage de l'état à `BOUTON APPUYE` et apparition immédiate de la notification pop-up **« Le patient a appuye sur le bouton ! »** pendant 5 secondes.
 
-<img width="875" height="405" alt="Capture d&#39;écran 2026-11-26 161906" src="https://github.com/user-attachments/assets/873724a7-ae1d-448b-afbe-7158e560551a" />
+<img width="849" height="652" alt="Capture d&#39;écran 2026-11-26 155426" src="https://github.com/user-attachments/assets/5311552c-d854-413c-8faf-29b994d85f48" />
+
 
 ### 10.2 Problèmes rencontrés et solutions (Dépannage)
 
@@ -368,10 +369,10 @@ Dashboard rythme cardiaque supérieur à 100 BPM
 
 ### Fichiers du dépôt GitHub
 
-- Code de l'ESP32 n°1 (Slave I2C `0x55`, lecture MAX30102 + DHT11, diagnostic et publication MQTT) 
-- Code de l'ESP32 n°2 (Master I2C de diagnostic et traduction des codes erreur) 
-- Code de l'ESP32 n°3 (Pilotage LED externe via MQTT + bouton d'appel patient anti-rebond) 
-- Export JSON complet du flow et du dashboard Node-RED 
+- Code de l'ESP32 n°1 (Slave I2C `0x55`, lecture MAX30102 + DHT11, diagnostic et publication MQTT) https://github.com/jiheneca/tp1/blob/main/slave.ino
+- Code de l'ESP32 n°2 (Master I2C de diagnostic et traduction des codes erreur) https://github.com/jiheneca/tp1/blob/main/master.ino
+- Code de l'ESP32 n°3 (Pilotage LED externe via MQTT + bouton d'appel patient anti-rebond) https://github.com/jiheneca/tp1/blob/main/alarme.ino
+- Export JSON complet du flow et du dashboard Node-RED https://github.com/jiheneca/tp1/blob/main/flows-nodered.json
 
 ### Ressources utilisées
 - **Dépôt de cours IoT :** [AICOISIS/TpMqttNodeRed](https://github.com/AICOISIS/TpMqttNodeRed/tree/main) — Base des exemples MQTT, I2C Master/Slave et configuration Node-RED.
